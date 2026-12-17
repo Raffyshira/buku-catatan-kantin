@@ -1,14 +1,30 @@
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google"
+import type { Metadata } from "next"
+import { Archivo_Black, Space_Grotesk } from "next/font/google"
 
+import { Session } from "@/components/session"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-const spaceGrotesk = Space_Grotesk({subsets:['latin'],variable:'--font-sans'})
+export const metadata: Metadata = {
+  title: "Buku Catatan Kantin",
+  applicationName: "Buku Catatan Kantin",
+  appleWebApp: {
+    title: "Buku Kantin",
+    capable: true,
+  },
+}
 
-const fontMono = Geist_Mono({
+const archivoBlack = Archivo_Black({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: "400",
+  variable: "--font-head",
+  display: "swap",
+})
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
 })
 
 export default function RootLayout({
@@ -18,12 +34,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", spaceGrotesk.variable)}
+      className={cn(archivoBlack.variable, spaceGrotesk.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <Session>{children}</Session>
       </body>
     </html>
   )
