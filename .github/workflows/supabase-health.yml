@@ -1,0 +1,31 @@
+name: Cek koneksi Supabase
+
+on:
+  schedule:
+    # 06.17, 14.17, dan 22.17 WIB
+    - cron: "17 7,15,23 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Uji respons database Buku Kantin
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          : "${SUPABASE_URL:?SUPABASE_URL belum diatur}"
+          : "${SUPABASE_PUBLISHABLE_KEY:?SUPABASE_PUBLISHABLE_KEY belum diatur}"
+          response=$(curl --fail --silent --show-error --proto '=https' \
+            --connect-timeout 5 --max-time 15 --retry 2 --retry-delay 5 \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/rpc/kantin_health")
+          if [[ "$response" != "1" ]]; then
+            echo "::error::Respons database tidak sesuai."
+            exit 1
+          fi
+          echo "Database Buku Kantin merespons."
